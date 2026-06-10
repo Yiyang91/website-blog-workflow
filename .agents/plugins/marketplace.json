@@ -1,0 +1,20 @@
+{
+  "name": "website-blog-workflow",
+  "interface": {
+    "displayName": "Website Blog Workflow"
+  },
+  "plugins": [
+    {
+      "name": "reusable-blog-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/reusable-blog-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

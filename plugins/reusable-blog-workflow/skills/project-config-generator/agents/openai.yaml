@@ -1,0 +1,8 @@
+interface:
+  display_name: "Project Config Generator"
+  short_description: "Generate evidence-based blog project configs"
+  default_prompt: "Use $project-config-generator to inspect project materials and create candidate content and publishing configs."
+
+policy:
+  allow_implicit_invocation: true
+

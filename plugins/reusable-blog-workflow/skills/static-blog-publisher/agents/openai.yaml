@@ -1,0 +1,8 @@
+interface:
+  display_name: "Static Blog Publisher"
+  short_description: "Convert final articles into static blog pages"
+  default_prompt: "Use $static-blog-publisher with a publishing config and clean final article to create local static blog files."
+
+policy:
+  allow_implicit_invocation: true
+

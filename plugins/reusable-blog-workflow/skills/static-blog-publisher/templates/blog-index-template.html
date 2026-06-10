@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{document_language}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{seo_meta}}
+    {{site_head_includes}}
+  </head>
+  <body>
+    {{site_header}}
+    <main>
+      <header>
+        <h1>{{index_title}}</h1>
+        {{index_intro}}
+      </header>
+      <section aria-label="{{article_list_label}}">
+        {{article_cards}}
+      </section>
+      {{pagination}}
+    </main>
+    {{site_footer}}
+    {{site_body_includes}}
+  </body>
+</html>
+

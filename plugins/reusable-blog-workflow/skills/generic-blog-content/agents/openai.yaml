@@ -1,0 +1,8 @@
+interface:
+  display_name: "Generic Blog Content"
+  short_description: "Create reviewed articles from configured sources"
+  default_prompt: "Use $generic-blog-content with a reviewed project config and raw input to create a clean final article."
+
+policy:
+  allow_implicit_invocation: true
+

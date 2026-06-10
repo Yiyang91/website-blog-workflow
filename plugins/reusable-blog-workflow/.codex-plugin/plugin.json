@@ -1,0 +1,29 @@
+{
+  "name": "reusable-blog-workflow",
+  "version": "1.0.0",
+  "description": "One-command Python automation for project-agnostic blog configuration, content generation, and optional static HTML publishing.",
+  "author": {
+    "name": "Yiyang91",
+    "url": "https://github.com/Yiyang91"
+  },
+  "homepage": "https://github.com/Yiyang91/website-blog-workflow",
+  "repository": "https://github.com/Yiyang91/website-blog-workflow",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Reusable Blog Workflow",
+    "shortDescription": "Run the blog workflow from one Python command.",
+    "longDescription": "A Python workflow runner plus project-agnostic Skills for discovering project configuration, generating reviewed blog articles, and optionally preparing local static HTML pages without automatic remote publishing.",
+    "developerName": "Yiyang91",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run the complete blog workflow from one Python command.",
+      "Create project configs from my source materials.",
+      "Generate a reviewed article from raw input.",
+      "Prepare a final article as local static HTML."
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Blog Workflow Runner"
+  short_description: "Run the blog workflow from one Python command"
+  default_prompt: "Use $blog-workflow-runner to run the reusable blog workflow for my project."
+
+policy:
+  allow_implicit_invocation: true
