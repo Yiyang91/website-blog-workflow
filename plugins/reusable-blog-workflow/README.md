@@ -38,6 +38,11 @@ Bank templates, article/audit skeleton generation, and local package
 validation. Project-specific facts and paths belong in project configuration,
 not in the reusable Skill.
 
+For a human-readable map of every rule file, stage, checklist, and output, read
+[`../../WORKFLOW_DOCUMENTATION.md`](../../WORKFLOW_DOCUMENTATION.md). The
+primary normative content contract is
+[`skills/generic-blog-content/references/full-workflow-contract.md`](skills/generic-blog-content/references/full-workflow-contract.md).
+
 It requires no external apps, MCP servers, build systems, or runtime
 dependencies. The Skills operate on local project materials and retain their
 normal approval, workflow-status, and no-auto-publish safeguards.

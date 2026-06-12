@@ -32,6 +32,20 @@ Omit `--topic` to let the workflow recommend and select a direction. Add
 `--dry-run` to inspect the Codex command and prompt without changing files.
 Local website files may change only when `--publish` is explicitly supplied.
 
+## Detailed Documentation
+
+Start with [`WORKFLOW_DOCUMENTATION.md`](WORKFLOW_DOCUMENTATION.md) for the
+complete documentation map and stage-by-stage reading order.
+
+The primary complete workflow contract is
+[`full-workflow-contract.md`](plugins/reusable-blog-workflow/skills/generic-blog-content/references/full-workflow-contract.md).
+The executable rules are split across the project-config, content, runner, and
+static-publisher `SKILL.md` files. Prompt 00-12 and all review checklists are
+linked from the documentation map.
+
+The commands in this README are entry points only; they do not replace the
+detailed Product Match, citation, review, audit, and publishing rules.
+
 ## Repository Layout
 
 ```text
