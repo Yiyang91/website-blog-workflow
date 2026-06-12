@@ -1,0 +1,29 @@
+# Blog Angle Bank Entry
+
+- Angle ID:
+- Status:
+- Working title:
+- Article type:
+- Primary purpose:
+- Variant:
+- Recommended length:
+- Target reader:
+- Secondary audience:
+- Reader problem:
+- Search intent:
+- GEO answer target:
+- Primary topic or keyword:
+- Related reader language:
+- Evidence basis:
+- Product/project fit:
+- Product claim gate status:
+- Citation level: 0 / 1 / 2 / 3
+- Citation format:
+- External source needs:
+- Claim-source-fit risks:
+- Visual needs:
+- CTA:
+- Risks:
+- Assumptions:
+- Companion variants:
+- Recommended next action:

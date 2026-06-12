@@ -45,6 +45,15 @@ class BlogWorkflowRunnerTests(unittest.TestCase):
             prompt = MODULE.resolve_inputs(args)
             self.assertIn("explicitly authorized this with --publish", prompt)
 
+    def test_run_preserves_full_workflow_contract(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = self.args(Path(directory))
+            prompt = MODULE.resolve_inputs(args)
+            self.assertIn("complete B0-B6 article run", prompt)
+            self.assertIn("all eight review layers", prompt)
+            self.assertIn("paired audit", prompt.lower())
+            self.assertIn("validate the local article package", prompt)
+
     def test_article_requires_project_config(self):
         with tempfile.TemporaryDirectory() as directory:
             args = self.args(Path(directory), action="article")

@@ -58,10 +58,13 @@ creation. The workflow never commits, pushes, deploys, or publishes remotely.
 3. Use the canonical Skill instructions from the same repository as the
    script.
 4. Preserve all missing-information and claim gates in the delegated Skills.
-5. Do not overwrite existing workflow or website outputs.
-6. Stop with a nonzero status when Codex fails or reports a blocked stage.
-7. Keep `--dry-run` free of file changes.
-8. Require explicit `--publish` authorization before website files may change.
+5. Preserve the complete B0-B6 content contract, all eight review layers, and
+   the paired final-article/audit output.
+6. Run the content package validator when local outputs are available.
+7. Do not overwrite existing workflow or website outputs.
+8. Stop with a nonzero status when Codex fails or reports a blocked stage.
+9. Keep `--dry-run` free of file changes.
+10. Require explicit `--publish` authorization before website files may change.
 
 ## Resource Loading
 

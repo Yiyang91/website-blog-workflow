@@ -1,7 +1,7 @@
 {
   "name": "reusable-blog-workflow",
-  "version": "1.0.0",
-  "description": "One-command Python automation for project-agnostic blog configuration, content generation, and optional static HTML publishing.",
+  "version": "1.1.0",
+  "description": "Faithful project-agnostic packaging of the complete GEO-first blog workflow, with one-command automation and optional static HTML publishing.",
   "author": {
     "name": "Yiyang91",
     "url": "https://github.com/Yiyang91"
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Reusable Blog Workflow",
     "shortDescription": "Run the blog workflow from one Python command.",
-    "longDescription": "A Python workflow runner plus project-agnostic Skills for discovering project configuration, generating reviewed blog articles, and optionally preparing local static HTML pages without automatic remote publishing.",
+    "longDescription": "A faithful B0-B7 GEO-first workflow package with project discovery, product-match and citation gates, eight-layer review, paired article audits, deterministic QA tools, and optional local static HTML preparation without automatic remote publishing.",
     "developerName": "Yiyang91",
     "category": "Productivity",
     "capabilities": [

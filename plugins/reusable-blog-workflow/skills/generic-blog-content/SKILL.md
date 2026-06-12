@@ -8,6 +8,28 @@ description: Create project-agnostic blog directions, briefs, drafts, reviews, a
 Create public-facing blog content without assuming a particular project,
 product, market, audience, or website.
 
+## Faithful Workflow Contract
+
+This Skill is the project-agnostic packaging of the original GEO-first Blog
+workflow. Preserve its full stage contract even when stages are grouped:
+
+| Original stage | Reusable stage | Required result |
+| --- | --- | --- |
+| B0 Raw Input Intake | GBC-1 | Separate facts, assumptions, risks, and minimum missing information. |
+| B1 Variants And Angles | GBC-2 | Record one to three distinct directions and a ranked first choice. |
+| B2 Audience / Purpose / Type | GBC-3 | Make reader, content job, type, and companion variants explicit. |
+| B2.5 Product Match And Claim Verification | GBC-3 before outline | Decide product mention and allowed, caveated, unresolved, and forbidden claims before drafting. |
+| B3 GEO Outline / Length / Citation Plan | GBC-3 | Plan opening answer, extraction, length, sources, visuals, FAQ, and CTA. |
+| B4 Format-Specific Draft | GBC-4 | Follow the selected variant and use only cleared claims. |
+| B5 Eight-Layer Review | GBC-5 and GBC-6 | Run GEO, SEO, audience/format/length, readability, source/citation, claim, visual, and editorial checks. |
+| B6 Final Article And Audit | GBC-7 | Produce a clean final article and paired workflow audit. |
+| B7 Website Preview | `static-blog-publisher` | Keep website work separate and explicitly authorized. |
+
+Read `references/full-workflow-contract.md` for normative stage rules and
+`references/prompt-library.md` for stage prompts, fast paths, strategy records,
+audits, and website-preview handoff. These references are part of the Skill
+contract.
+
 ## Usage Help Trigger
 
 Evaluate help intent before any workflow stage.
@@ -237,6 +259,13 @@ the choice.
 Select one primary type. Secondary patterns may support it without obscuring
 the article's central reader job.
 
+Before outlining, run Product Match and Claim Verification. Record the reader
+problem, proposed fit, match status, mention decision, claims allowed, claims
+allowed with caveat, unresolved claims, forbidden claims, safe wording,
+product-section guidance, CTA guidance, and audit requirement. Unresolved
+claims must not enter the outline or draft. Required caveats must appear in
+public wording, not only in internal review.
+
 ### 1. Pain Point Article
 
 - **Best use case:** The reader wants to understand or address a recurring
@@ -347,40 +376,27 @@ facts.
 
 ## GBC-5 Multi-layer Review
 
-Run every layer and revise the draft before export:
+Run all eight layers in `checklists/seo-geo-checklist.md` and revise before
+export:
 
-### SEO Review
+1. GEO review
+2. SEO review
+3. audience / format / length review
+4. readability review
+5. source quality and citation readiness
+6. claim boundary review
+7. visual decision and image QA
+8. editorial self-check
 
-Check intent match, title, opening answer, headings, metadata readiness, topic
-coverage, internal links, and duplication against `published_log_path`.
+Also use `checklists/citation-readiness-checklist.md`,
+`checklists/product-claim-gate-checklist.md`, and
+`checklists/editorial-self-check.md` for the detailed gates.
 
-### GEO Review
-
-Check whether key answers are direct, self-contained, specific, attributable,
-well-structured, and safe to quote without losing essential context.
-
-### Readability Review
-
-Check audience fit, clarity, paragraph length, sentence flow, jargon,
-transitions, repetition, scannability, and web formatting.
-
-### Citation Readiness Gate
-
-Use `checklists/citation-readiness-checklist.md`. Every statistic, quotation,
-study finding, time-sensitive fact, market statement, and non-obvious factual
-claim must have a verified source or be rewritten or removed.
-
-### Product Claim Gate
-
-Use `checklists/product-claim-gate-checklist.md`. Verify product statements
-against `product_source_paths`, `claim_boundary_paths`, and
-`forbidden_claims`. Missing product evidence means unresolved, not approved.
-
-### Editorial Self-Check
-
-Use `checklists/editorial-self-check.md`. Confirm the article fulfills its
-promise, distinguishes fact from interpretation, reflects meaningful limits,
-and contains no internal prompt or workflow residue.
+For each editorial item record `pass`, `light edit needed`, or
+`major edit needed`. Apply one automatic public-article revision when every
+finding is light. If any finding is major, stop and report it before a broad
+rewrite. Apply actionable wording fixes and required caveats to the article
+instead of leaving them only in the audit.
 
 No blocking citation or product-claim issue may pass to GBC-7.
 
@@ -401,7 +417,8 @@ Keep the default review short:
 - export decision
 
 Do not embed detailed claim cards in the article or compact review. Create a
-separate file at `audit_output_path` only when needed, such as:
+paired workflow audit at `audit_output_path` for every complete article run.
+Keep it compact for low-risk work and detailed when any of these apply:
 
 - multiple disputed or high-risk claims
 - regulated, safety-sensitive, financial, medical, or legal implications
@@ -411,8 +428,9 @@ separate file at `audit_output_path` only when needed, such as:
 - a user request for a traceable claim audit
 
 Each detailed claim card should contain the claim, location, source, support
-status, boundary or risk, and resolution. If no detailed audit is needed, do
-not create filler audit output.
+status, boundary or risk, and resolution. Use
+`templates/article-audit-template.md`. A compact audit still records direction,
+Product Match, review statuses, revisions, and remaining manual tasks.
 
 ## GBC-7 Publish Export
 
@@ -424,7 +442,8 @@ Include, as configured or applicable:
 
 - frontmatter
 - article body
-- FAQ only when the approved brief sets `FAQ: yes`
+- FAQ according to the configured publication contract; the faithful default
+  requires an FAQ section
 - CTA from `default_cta` or an explicitly approved alternative
 - Sources section when sources are used
 - screenshot placeholders that still require production assets
@@ -448,11 +467,19 @@ GBC-7 requires `READY`. Do not export a final article under `PROVISIONAL` or
 
 ## Resource loading
 
+- Read `references/full-workflow-contract.md` for every end-to-end article run.
+- Read `references/prompt-library.md` for named stages, fast paths, audits,
+  topic-map or angle-bank work, and usage prompts.
 - Use the `Raw Input` section of `templates/article-brief-template.md` for GBC-1.
 - Use `templates/article-brief-template.md` for GBC-1, GBC-2, and GBC-3.
 - Use `checklists/article-type-router.md` as supplemental routing guidance.
 - Use `templates/draft-template.md` for GBC-4.
 - Use the SEO/GEO, citation, claim, and editorial checklists for GBC-5.
 - Use `templates/compact-internal-review-template.md` for GBC-6.
+- Use `templates/article-audit-template.md` for the paired audit.
+- Use `templates/topic-map-entry-template.md` and
+  `templates/angle-bank-entry-template.md` for reusable strategy records.
 - Use `templates/final-article-template.md` and
   `checklists/publish-export-checklist.md` for GBC-7.
+- Run `scripts/check_article_package.py` after creating a complete local
+  article package.

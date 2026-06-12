@@ -19,6 +19,25 @@ This installable Codex Plugin bundles:
 - `generic-blog-content`
 - `static-blog-publisher`
 
+## Full Workflow Fidelity
+
+The content Skill preserves the original workflow's complete `B0-B7` contract:
+
+- raw-input intake and fact/assumption separation
+- one to three article variants and companion-angle retention
+- audience, purpose, type, and length routing
+- Product Match and claim verification before outlining
+- GEO extraction and exact claim-source planning
+- format-specific drafting
+- eight-layer review with automatic light revision
+- clean final article plus paired audit
+- separate, explicitly authorized website preview
+
+It also includes project-agnostic versions of Prompt 00-12, Topic Map and Angle
+Bank templates, article/audit skeleton generation, and local package
+validation. Project-specific facts and paths belong in project configuration,
+not in the reusable Skill.
+
 It requires no external apps, MCP servers, build systems, or runtime
 dependencies. The Skills operate on local project materials and retain their
 normal approval, workflow-status, and no-auto-publish safeguards.
@@ -28,11 +47,11 @@ normal approval, workflow-status, and no-auto-publish safeguards.
 Add the repository as a Codex marketplace:
 
 ```text
-codex plugin marketplace add Yiyang91/website-blog-workflow --ref v1.0.0
+codex plugin marketplace add Yiyang91/website-blog-workflow
 ```
 
 Restart Codex, open `/plugins`, install **Reusable Blog Workflow**, and begin a
-new thread. For stable distribution, use a reviewed release tag.
+new thread. After review, a `v1.1.0` release tag can pin this fidelity update.
 
 ## Getting Started Help
 

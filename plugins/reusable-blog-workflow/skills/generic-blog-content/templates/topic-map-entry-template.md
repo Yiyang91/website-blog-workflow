@@ -1,0 +1,29 @@
+# Blog Topic Map Entry
+
+- Topic ID:
+- Status: Idea / Needs search research / Needs claim check / Brief ready / Drafting / Published / Retired
+- Working topic:
+- Article type:
+- Primary purpose:
+- Variant:
+- Recommended length:
+- Target reader:
+- Secondary audience:
+- Search intent:
+- GEO answer target:
+- Primary topic or keyword:
+- Related reader language:
+- Community or pain-point basis:
+- Product/project basis:
+- Product claim gate status:
+- Citation level: 0 / 1 / 2 / 3
+- Citation format:
+- External source needs:
+- Claim-source-fit risks:
+- Visual needs:
+- Risks:
+- Recommended angle:
+- Companion variants:
+- Brief ID:
+- Article ID:
+- Next action:

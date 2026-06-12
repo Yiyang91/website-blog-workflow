@@ -2,8 +2,10 @@
 title: [Final title]
 description: [Public summary]
 slug: [approved slug]
-publication_date: [YYYY-MM-DD]
-read_time: [derived or approved value]
+date: [YYYY-MM-DD]
+updated: [YYYY-MM-DD]
+readTime: [derived or approved value]
+status: [draft / ready / published]
 ---
 
 # [Final title]
@@ -22,4 +24,16 @@ read_time: [derived or approved value]
 
 [Useful close and configured CTA, if any.]
 
-[Include FAQ only when the approved brief sets FAQ to yes.]
+## FAQ
+
+### [Reader question]
+
+[Direct answer.]
+
+## CTA
+
+[Configured, relevant, low-pressure next step.]
+
+## Sources
+
+[Include only when external sources are used.]

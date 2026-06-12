@@ -121,7 +121,8 @@ Automation rules:
 - Put project-level onboarding outputs directly under skill/test/.
 - Put each article run in a new flat skill/test/test-NNN-topic-slug/ folder.
 - In an article run, use brief-, draft-, audit-, and final- filename prefixes.
-- Create audit output only when the workflow says it is needed.
+- Create a paired audit for every complete article run; keep low-risk audits
+  compact and expand them when the workflow requires detailed claim cards.
 - Finish the requested stages end to end unless a genuine BLOCKED or
   PROVISIONAL gate requires human input.
 """.strip()
@@ -159,9 +160,12 @@ Goal: {args.goal or "Infer from the project and topic when safe."}
 Reader: {args.reader or "Use the configured audience and choose the most relevant segment."}
 
 Create a complete article run: brief, full draft, required review, and clean
-final article. Make reversible editorial choices automatically. Stop only for
-missing or conflicting information that the Skill classifies as BLOCKED or
-PROVISIONAL. Do not modify website files.
+final article. Preserve B0-B6, run Product Match before outlining, run all
+eight review layers, apply one light revision pass, and create the paired audit.
+Run the Skill's local article-package validator on the completed output. Make
+reversible editorial choices automatically. Stop only for missing or
+conflicting information that the Skill classifies as BLOCKED or PROVISIONAL.
+Do not modify website files.
 """.strip()
 
 
@@ -215,14 +219,16 @@ Then read and follow:
 {base_rules(args.project)}
 
 1. Inspect or validate the project onboarding files under skill/test/.
-2. Use the resulting project config to create one complete article run.
+2. Use the resulting project config to create one complete B0-B6 article run.
 3. Topic: {topic}
 4. Goal: {args.goal or "Infer from the project and topic when safe."}
 5. Reader: {args.reader or "Use the configured audience and choose the most relevant segment."}
 
 When onboarding files already exist, validate and reuse them instead of
 overwriting them. Make reversible editorial choices automatically. Stop only
-for a genuine BLOCKED or PROVISIONAL gate.
+for a genuine BLOCKED or PROVISIONAL gate. Run Product Match before outlining,
+run all eight review layers, apply one light revision pass, create a paired
+audit, and validate the local article package.
 {publish_text}
 """.strip()
 
