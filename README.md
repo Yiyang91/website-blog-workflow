@@ -29,7 +29,9 @@ python3 plugins/reusable-blog-workflow/skills/blog-workflow-runner/scripts/blog_
 ```
 
 Omit `--topic` to let the workflow recommend and select a direction. Add
-`--dry-run` to inspect the Codex command and prompt without changing files.
+`--dry-run` to inspect the Codex command and prompt without changing files. By
+default, workflow outputs go under `content/blog-workflow/`; pass
+`--output-root docs/blog-workflow` or another project-local path to change it.
 Local website files may change only when `--publish` is explicitly supplied.
 
 ## Detailed Documentation

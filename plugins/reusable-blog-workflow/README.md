@@ -9,8 +9,10 @@ python3 skills/blog-workflow-runner/scripts/blog_workflow.py run \
 ```
 
 Omit `--topic` for automatic topic recommendations. Use `--dry-run` to inspect
-the plan. Local website files are changed only when `--publish` is supplied;
-the workflow never commits, pushes, deploys, or publishes remotely.
+the plan. Outputs default to `content/blog-workflow/`; pass `--output-root` for
+another project-local content directory. Local website files are changed only
+when `--publish` is supplied; the workflow never commits, pushes, deploys, or
+publishes remotely.
 
 This installable Codex Plugin bundles:
 

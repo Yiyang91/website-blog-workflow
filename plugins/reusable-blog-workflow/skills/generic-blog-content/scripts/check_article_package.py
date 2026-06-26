@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import re
 from pathlib import Path
+from typing import Optional
 
 
 REQUIRED_FRONTMATTER = (
@@ -39,7 +40,7 @@ def frontmatter(text: str) -> str:
     return "" if end < 0 else text[4:end]
 
 
-def paired_audit(path: Path) -> Path | None:
+def paired_audit(path: Path) -> Optional[Path]:
     match = re.match(r"(\d{3})-final-article-(.+)\.md$", path.name)
     if not match:
         return None
@@ -92,10 +93,14 @@ def check(path: Path) -> tuple[list[str], list[str]]:
             if heading not in audit_text:
                 errors.append(f"paired audit missing section: {heading}")
 
-    if "## Sources" in text and not re.search(
-        r"https?://|doi\.org|/[^ ]+", text.split("## Sources", 1)[1]
-    ):
-        warnings.append("Sources exists but no URL, DOI, or internal path was found")
+    if "## Sources" in text:
+        sources = text.split("## Sources", 1)[1]
+        if re.search(r"(^|\s)/(?:Users|home|var|tmp|private|[A-Za-z0-9_.-]+/)|\.\.?/", sources):
+            errors.append("public Sources contains a local or private path; move internal references to the audit")
+        if re.search(r"https?://(?:www\.)?github\.com/[^)\s]+/(?:blob|tree)/", sources, re.I):
+            errors.append("public Sources contains a repository source link; cite an official public product page or move implementation evidence to the audit")
+        if not re.search(r"https?://|doi\.org|doi:\s*10\.", sources, re.I):
+            warnings.append("Sources exists but no public URL or DOI was found")
     return errors, warnings
 
 

@@ -76,6 +76,14 @@ wording must be narrowed. Prefer primary research, official institutions,
 standards, official documentation, and primary product sources. Never present
 a candidate source as verified.
 
+Internal product files, local filesystem paths, private repositories, and
+source inventories can support the audit, but they are not public citations.
+Public product claims should cite official website pages or other approved
+public product pages. If no public product page supports the exact claim,
+rewrite the claim more broadly, cite a broad official homepage only when that
+page genuinely supports the broad statement, or keep the claim out of public
+copy.
+
 ## B4 Format-Specific Draft
 
 Start with a useful answer, keep paragraphs short, use plain language, and
@@ -106,6 +114,9 @@ Every source-related claim receives one status: `No citation needed`,
 For claims needing review, record exact claim, source type, actual source,
 author or organization, year, link or internal path, quality, what it supports,
 exact/partial/no fit, safer wording, placement, and publish decision.
+Every external source used in public copy must have a source reliability card
+with source type, author or organization, date/freshness, primary or derived
+status, exact supported claim, support fit, limitations, and publish decision.
 
 Editorial items use `pass`, `light edit needed`, or `major edit needed`.
 Apply one light revision pass automatically. Stop before broad rewriting when
@@ -119,8 +130,8 @@ Every complete run creates a clean final article and paired audit.
 Faithful default frontmatter fields are `title`, `description`, `slug`, `date`,
 `updated`, `readTime`, and `status`.
 
-The final article contains only frontmatter, body, FAQ, CTA, Sources when used,
-and intentional screenshot placeholders. The audit contains direction
+The final article contains only frontmatter, body, FAQ, CTA, public Sources when reader-accessible sources are used,
+and intentional screenshot placeholders. Local filesystem paths and private project source paths belong in the paired audit, not public copy. The audit contains direction
 reasoning, alternatives, audience and intent, Product Match and claim
 verification, source review, boundaries and caveats, editorial checks, visual
 decisions, revisions, and manual tasks.

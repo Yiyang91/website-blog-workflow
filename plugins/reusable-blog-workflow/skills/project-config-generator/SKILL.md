@@ -166,6 +166,12 @@ For each value record:
 Prefer explicit project policy and maintained product documentation over README
 summaries, marketing copy, drafts, or code inference.
 
+When recording paths inside generated configs and inventories, prefer
+project-relative paths for files under the authorized project root. Use absolute
+paths only for user-authorized inputs outside the project root or when the user
+explicitly requests absolute paths. Never put local machine-specific absolute
+paths into public article output.
+
 ## PCG-2 Source Inventory
 
 Use `templates/source-inventory-template.md` and
@@ -266,6 +272,13 @@ Create a new publishing config with
 `templates/publishing-config-template.md`. Do not infer a canonical production
 domain, preview command, or deployment procedure from convention alone.
 
+Canonical domain verification is a hard publishing gate. If inspected materials
+mention multiple plausible production domains, canonical URLs, app domains, or
+marketing hosts, record every candidate with evidence and set publishing config
+generation to `BLOCKED` until the user or an authoritative project source
+selects one canonical base URL. Do not resolve domain conflicts by recency,
+repository name, or majority occurrence alone.
+
 If no publishing target exists, do not create a fake publishing config. Record
 that it was not applicable or could not be generated.
 
@@ -313,6 +326,8 @@ Validate:
 - content outputs do not unintentionally target live website files
 - publishing paths remain inside the website root
 - canonical and preview values are evidence-backed
+- no unresolved canonical-domain conflict remains when a publishing config is
+  marked ready
 - configs contain no unsupported project claims
 
 Do not hide missing values inside polished prose. Keep the report current when

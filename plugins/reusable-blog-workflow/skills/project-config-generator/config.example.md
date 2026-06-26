@@ -18,6 +18,9 @@ Copy this file to a project-owned path and replace placeholders.
 
 All outputs must be new files unless the user explicitly authorizes modifying
 an existing config.
+For project-internal files, prefer project-relative paths in generated configs
+and inventories. Use absolute paths only for authorized inputs outside the
+project root or when the user explicitly requests them.
 
 ## Behavior
 
@@ -26,4 +29,3 @@ an existing config.
 - `preferred_path_defaults`: Optional; proposed non-live content directories
 - `additional_required_fields`: Optional
 - `notes`: Optional
-

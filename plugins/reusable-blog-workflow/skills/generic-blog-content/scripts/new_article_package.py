@@ -48,7 +48,7 @@ status: "draft"
 
 ## Sources
 
-[Include only when external sources are used.]
+[Include only when public, reader-accessible sources are used. Do not list local filesystem paths or private project paths here; keep those in the paired audit.]
 """
 
 

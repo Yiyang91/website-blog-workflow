@@ -36,15 +36,19 @@ python3 scripts/blog_workflow.py run \
   --dry-run
 ```
 
+Workflow outputs default to `content/blog-workflow/`. Pass
+`--output-root docs/blog-workflow` or another project-local path when a project
+uses a different content workspace.
+
 Add `--publish` only when the user explicitly authorizes local website-file
 creation. The workflow never commits, pushes, deploys, or publishes remotely.
 
 ## Actions
 
 - `onboard`: inspect the project and create project-level configuration under
-  `skill/test/`.
+  the configured output root.
 - `article`: use an existing project config to create one complete article run
-  under a new `skill/test/test-NNN-topic/` folder.
+  under a new `test-NNN-topic/` folder in the configured output root.
 - `publish`: convert an existing final article into configured local static
   website files.
 - `run`: perform onboarding when needed, then create a complete article;

@@ -181,7 +181,7 @@ A warning is acceptable only when the text is clearly intended as reader-facing
 content and can be verified without guessing. Otherwise stop. Never copy
 questionable internal material into HTML.
 
-Unresolved private material, claims, citation markers, publication date, title,
+Unresolved private material, local filesystem paths in public `Sources`, private repository paths in public `Sources`, claims, citation markers, publication date, title,
 description, or article body are `BLOCKED`. A derived read time may be
 `PROVISIONAL` only when the calculation rule is explained and accepted.
 
@@ -205,7 +205,7 @@ for clarification.
 - Preserve exactly one H1 and the intended H2/H3 hierarchy.
 - Preserve FAQ content with accessible headings and semantic question/answer
   structure consistent with the existing site.
-- Preserve the Sources section, citations, and outbound links.
+- Preserve the Sources section, citations, and outbound links, but only when they are public reader-accessible references. Do not publish local filesystem paths or private repository paths.
 - Preserve unresolved screenshot placeholders visibly and safely so they can be
   replaced later.
 - Use paragraphs without first-line indentation.
@@ -246,6 +246,13 @@ Use relative or absolute asset URLs according to the site's established
 convention. Do not create alternate page formats, feeds, category pages,
 sitemaps, or build artifacts unless explicitly requested.
 
+For zero-build static sites that support direct `file://` preview, make
+same-site navigation links point to explicit `index.html` files in generated
+HTML, such as `blog/index.html`, `article-slug/index.html`, or
+`../index.html#section`. Bare directory hrefs can open filesystem listings in
+local preview. Keep canonical URLs, sitemap URLs, and deployed clean URLs in
+their configured clean form.
+
 ## SBP-4 Blog Index Update
 
 Update only `blog_index_path`, preserving its existing structure and unrelated
@@ -271,6 +278,11 @@ Each article card must include:
 
 Ensure the card link resolves to the page created in SBP-3 and follows existing
 trailing-slash and URL conventions.
+
+When the site supports direct `file://` preview or has no local HTTP preview
+requirement, the card's local `href` should point at the explicit article
+`index.html` while SEO canonical metadata may still use the clean production
+URL.
 
 ## SBP-5 Navigation Update
 
@@ -312,6 +324,10 @@ Add or update the article page's:
 Build the canonical URL from `canonical_base_url` and the configured blog path
 and slug rules. Do not guess production hosts or routes. Escape metadata
 correctly and avoid duplicate tags.
+
+If `canonical_base_url`, existing canonical tags, sitemap hosts, app domains,
+or deployment notes disagree, stop before writing SEO metadata and ask for the
+canonical domain decision. Do not publish pages with mixed canonical hosts.
 
 Use the article's public title and description. If the description is missing,
 derive a concise summary only from public article content and report that it was

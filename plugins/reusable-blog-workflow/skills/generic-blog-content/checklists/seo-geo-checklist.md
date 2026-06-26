@@ -38,7 +38,8 @@
 - [ ] The source supports exact wording; partial support causes narrowing.
 - [ ] Candidate sources are not presented as verified.
 - [ ] Unverified factual claims are rewritten or removed.
-- [ ] A Sources section exists when external sources are used.
+- [ ] A Sources section exists when public external sources are used.
+- [ ] Public Sources contains only reader-accessible URLs or DOI references, not local filesystem or private repository paths.
 
 Allowed statuses are `No citation needed`, `Internal source needed`,
 `External citation needed`, `Verified citation ready`, and `Unverified`.

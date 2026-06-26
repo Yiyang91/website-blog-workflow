@@ -46,6 +46,19 @@
 
 ## Source And Citation Review
 
+### Source Reliability Card: [Source Name]
+
+- Source type:
+- Author / organization:
+- Publication date or freshness:
+- Primary or derived status:
+- Public URL / DOI, or internal path for audit-only evidence:
+- Exact claim supported:
+- Support fit: exact / partial / none
+- Limitations:
+- Public citation allowed: yes / no
+- Publish decision: cite / rewrite / remove / audit-only
+
 ### Claim Card: [Short Name]
 
 - Exact claim:

@@ -122,11 +122,19 @@ missing fields with general knowledge.
 - Treat claim boundary sources and `forbidden_claims` as hard constraints.
 - Treat research notes as leads or context, not proof that a behavior,
   condition, preference, or market pattern is prevalent.
+- Treat internal product files, local paths, private repositories, and source
+  inventories as evidence for the paired audit, not as public citations. Public
+  product citations should use official website pages or other user-approved
+  public product pages. If no public page supports the exact product claim,
+  rewrite the public claim more broadly, use a clearly labeled broad official
+  homepage citation, or mark the claim unresolved instead of citing internal
+  implementation files.
 - Do not make unsupported product claims.
 - If a factual claim needs a citation and no verified source exists, narrow,
   rewrite, label, or remove it.
 - If the relevant product source is missing, mark the product claim unresolved.
 - Do not let unresolved claims enter the final article.
+- Do not expose local filesystem paths, private repository paths, or internal source inventory paths in the public article's `Sources` section; keep those references in the paired audit.
 - Write briefs only to `brief_output_path`, drafts only to
   `draft_output_path`, clean final articles only to `final_output_path`, and
   conditional audit details only to `audit_output_path`.
@@ -164,7 +172,7 @@ Never end with status alone.
 
 Use this citation format automatically:
 
-`inline descriptive links plus a final Sources section`
+`inline descriptive public links plus a final Sources section; internal/local source paths belong in the paired audit, not in the public article`
 
 Do not request approval for citation format. A project config may repeat this
 value for clarity, but its absence is not blocking or provisional.
@@ -364,8 +372,13 @@ Create the public-facing draft and write it to `draft_output_path`.
 - Make definitions, steps, criteria, and key answers understandable when
   extracted by search or generative systems.
 - Use only verified product facts and permitted claims.
-- Apply inline descriptive links and include a final `Sources` section whenever
-  sources are used.
+- Apply inline descriptive public links and include a final `Sources` section only for public sources, such as public URLs, DOI links, official docs, or other reader-accessible references.
+- Record local project files and private source paths in the paired audit instead of the public `Sources` section.
+- For every external source used to support a factual claim, record a source
+  reliability card in the audit before drafting or final export. The card must
+  name the source type, author or organization, date or freshness, primary or
+  derived status, what exact claim it supports, support fit
+  (`exact`/`partial`/`none`), limitations, and publish decision.
 - Use only relevant configured `internal_link_targets`.
 - Include `[SCREENSHOT PLACEHOLDER: description and purpose]` where product UI
   is needed and no approved image is available.
@@ -445,7 +458,10 @@ Include, as configured or applicable:
 - FAQ according to the configured publication contract; the faithful default
   requires an FAQ section
 - CTA from `default_cta` or an explicitly approved alternative
-- Sources section when sources are used
+- Sources section when public sources are used; never include local filesystem paths or private repository paths in public copy
+- No external source may remain in the public article unless its audit source
+  reliability card concludes that it supports the exact nearby claim or the
+  claim has been narrowed to match the source.
 - screenshot placeholders that still require production assets
 
 Exclude:

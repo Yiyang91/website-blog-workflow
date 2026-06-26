@@ -10,6 +10,8 @@
 - [ ] Content outputs do not point into live website paths unintentionally.
 - [ ] Publishing paths remain inside `website_root`.
 - [ ] Canonical URL, preview command, and deployment notes are evidence-backed.
+- [ ] No unresolved canonical-domain conflict exists in a READY publishing
+      config.
 - [ ] Forbidden claims and claim boundaries do not conflict silently.
 - [ ] No unsupported product claim appears in either config.
 - [ ] Validation status is pass, provisional, missing, or blocked.

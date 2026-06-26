@@ -19,7 +19,7 @@ fields match the contract in `SKILL.md`.
 - `forbidden_claims`: Explicitly prohibited claims; may be `[]`
 
 Citation format is fixed by the Skill:
-`inline descriptive links plus a final Sources section`.
+`inline descriptive public links plus a final Sources section; internal/local source paths belong in the paired audit, not in the public article`.
 
 ## Required Output Fields
 
@@ -51,6 +51,9 @@ point to one self-contained article-run folder. Use stage-prefixed filenames:
 - `external_research_allowed`: `yes` or `no`
 - `allowed_source_types`: Permitted external source types
 - `source_recency_rules`: Freshness requirements
+- `external_source_card_required`: Recommended `yes`; external sources used in
+  public copy must be reviewed for reliability and exact claim support in the
+  paired audit
 - `seo_topic_or_keyword_source`: Path or `provided per request`
 - `geo_answer_style`: Preferred extractable-answer style
 - `direction_selection_required`: `yes` or `no`

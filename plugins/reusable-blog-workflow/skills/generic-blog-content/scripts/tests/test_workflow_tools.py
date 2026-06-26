@@ -52,6 +52,51 @@ class WorkflowToolTests(unittest.TestCase):
             errors, _ = CHECK.check(article)
             self.assertEqual(errors, [])
 
+    def test_local_sources_path_fails_public_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "new_article_package.py"),
+                    "--output-dir",
+                    str(output),
+                    "--title",
+                    "Test Article",
+                ],
+                check=True,
+            )
+            article = output / "001-final-article-test-article.md"
+            article.write_text(
+                article.read_text(encoding="utf-8") + "\n- /Users/example/project/README.md\n",
+                encoding="utf-8",
+            )
+            errors, _ = CHECK.check(article)
+            self.assertTrue(any("local or private path" in error for error in errors))
+
+    def test_repository_source_link_fails_public_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "new_article_package.py"),
+                    "--output-dir",
+                    str(output),
+                    "--title",
+                    "Test Article",
+                ],
+                check=True,
+            )
+            article = output / "001-final-article-test-article.md"
+            article.write_text(
+                article.read_text(encoding="utf-8")
+                + "\n- Implementation: https://github.com/example/project/blob/main/app.js\n",
+                encoding="utf-8",
+            )
+            errors, _ = CHECK.check(article)
+            self.assertTrue(any("repository source link" in error for error in errors))
+
     def test_internal_review_heading_fails_public_article(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

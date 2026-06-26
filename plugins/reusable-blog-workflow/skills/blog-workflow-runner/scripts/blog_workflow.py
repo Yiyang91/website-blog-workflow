@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Iterable, List, Optional
+from typing import Iterable, List, Optional, Union
 
 
 BLOCKED_MARKERS = (
@@ -45,6 +45,14 @@ def parser() -> argparse.ArgumentParser:
         help="workflow stage to execute",
     )
     result.add_argument("--project", required=True, type=existing_dir)
+    result.add_argument(
+        "--output-root",
+        default="content/blog-workflow",
+        help=(
+            "project-local workflow output directory, or an absolute path inside "
+            "the project (default: content/blog-workflow)"
+        ),
+    )
     result.add_argument("--topic", help="article topic; omit to request recommendations")
     result.add_argument("--goal", help="optional article goal")
     result.add_argument("--reader", help="optional target reader")
@@ -87,16 +95,31 @@ def skill_file(name: str) -> Path:
     return path
 
 
-def default_project_config(project: Path) -> Path:
-    return project / "skill" / "test" / "project-config.md"
+def workflow_root(
+    project: Path, output_root: Union[str, Path] = "content/blog-workflow"
+) -> Path:
+    root = Path(output_root).expanduser()
+    if not root.is_absolute():
+        root = project / root
+    return root.resolve()
 
 
-def default_publishing_config(project: Path) -> Path:
-    return project / "skill" / "test" / "publishing-config.md"
+def default_project_config(
+    project: Path, output_root: Union[str, Path] = "content/blog-workflow"
+) -> Path:
+    return workflow_root(project, output_root) / "project-config.md"
 
 
-def latest_final_article(project: Path) -> Optional[Path]:
-    test_root = project / "skill" / "test"
+def default_publishing_config(
+    project: Path, output_root: Union[str, Path] = "content/blog-workflow"
+) -> Path:
+    return workflow_root(project, output_root) / "publishing-config.md"
+
+
+def latest_final_article(
+    project: Path, output_root: Union[str, Path] = "content/blog-workflow"
+) -> Optional[Path]:
+    test_root = workflow_root(project, output_root)
     candidates = sorted(
         test_root.glob("test-[0-9][0-9][0-9]-*/final-*.md"),
         key=lambda path: path.stat().st_mtime,
@@ -109,17 +132,21 @@ def quoted(path: Path) -> str:
     return str(path)
 
 
-def base_rules(project: Path) -> str:
+def base_rules(project: Path, output_root: Path) -> str:
     return f"""
 Project root: {quoted(project)}
+Workflow output root: {quoted(output_root)}
 
 Automation rules:
 - Work only inside the project root.
 - Do not commit, push, deploy, or publish remotely.
 - Do not overwrite existing outputs.
 - Preserve unsupported-fact, citation, product-claim, and human-review gates.
-- Put project-level onboarding outputs directly under skill/test/.
-- Put each article run in a new flat skill/test/test-NNN-topic-slug/ folder.
+- Keep workflow outputs inside the workflow output root above; do not write
+  them to live website paths.
+- Put project-level onboarding outputs directly under the workflow output root.
+- Put each article run in a new flat test-NNN-topic-slug/ folder under the
+  workflow output root.
 - In an article run, use brief-, draft-, audit-, and final- filename prefixes.
 - Create a paired audit for every complete article run; keep low-risk audits
   compact and expand them when the workflow requires detailed claim cards.
@@ -129,17 +156,18 @@ Automation rules:
 
 
 def onboard_prompt(args: argparse.Namespace) -> str:
+    output_root = workflow_root(args.project, args.output_root)
     return f"""
 Read and follow this Skill exactly:
 {quoted(skill_file("project-config-generator"))}
 
-{base_rules(args.project)}
+{base_rules(args.project, output_root)}
 
 Inspect the project and create or validate the onboarding outputs. Create:
-- skill/test/project-config.md
-- skill/test/source-inventory.md
-- skill/test/workflow-status.md
-- skill/test/publishing-config.md only if a real website target is clearly
+- {quoted(output_root / "project-config.md")}
+- {quoted(output_root / "source-inventory.md")}
+- {quoted(output_root / "workflow-status.md")}
+- {quoted(output_root / "publishing-config.md")} only if a real website target is clearly
   available
 
 Do not write an article and do not modify website files.
@@ -147,12 +175,13 @@ Do not write an article and do not modify website files.
 
 
 def article_prompt(args: argparse.Namespace, config: Path) -> str:
+    output_root = workflow_root(args.project, args.output_root)
     topic = args.topic or "I do not have a topic yet. Recommend distinct directions and select the strongest responsible direction."
     return f"""
 Read and follow this Skill exactly:
 {quoted(skill_file("generic-blog-content"))}
 
-{base_rules(args.project)}
+{base_rules(args.project, output_root)}
 
 Project config: {quoted(config)}
 Topic: {topic}
@@ -172,11 +201,12 @@ Do not modify website files.
 def publish_prompt(
     args: argparse.Namespace, publishing_config: Path, final_article: Path
 ) -> str:
+    output_root = workflow_root(args.project, args.output_root)
     return f"""
 Read and follow this Skill exactly:
 {quoted(skill_file("static-blog-publisher"))}
 
-{base_rules(args.project)}
+{base_rules(args.project, output_root)}
 
 Publishing config: {quoted(publishing_config)}
 Final article: {quoted(final_article)}
@@ -189,6 +219,7 @@ not commit, push, deploy, or publish remotely.
 
 
 def run_prompt(args: argparse.Namespace) -> str:
+    output_root = workflow_root(args.project, args.output_root)
     publish_text = ""
     if args.publish:
         publish_text = f"""
@@ -216,9 +247,9 @@ First read and follow:
 Then read and follow:
 {quoted(skill_file("generic-blog-content"))}
 
-{base_rules(args.project)}
+{base_rules(args.project, output_root)}
 
-1. Inspect or validate the project onboarding files under skill/test/.
+1. Inspect or validate the project onboarding files under {quoted(output_root)}.
 2. Use the resulting project config to create one complete B0-B6 article run.
 3. Topic: {topic}
 4. Goal: {args.goal or "Infer from the project and topic when safe."}
@@ -238,7 +269,7 @@ def resolve_inputs(args: argparse.Namespace) -> str:
         return onboard_prompt(args)
 
     if args.action == "article":
-        config = args.project_config or default_project_config(args.project)
+        config = args.project_config or default_project_config(args.project, args.output_root)
         if not config.is_file():
             raise RuntimeError(
                 "project config not found; run onboard first or pass --project-config: %s"
@@ -248,9 +279,9 @@ def resolve_inputs(args: argparse.Namespace) -> str:
 
     if args.action == "publish":
         publishing_config = (
-            args.publishing_config or default_publishing_config(args.project)
+            args.publishing_config or default_publishing_config(args.project, args.output_root)
         )
-        final_article = args.final_article or latest_final_article(args.project)
+        final_article = args.final_article or latest_final_article(args.project, args.output_root)
         if not publishing_config.is_file():
             raise RuntimeError(
                 "publishing config not found; pass --publishing-config: %s"
